@@ -48,3 +48,33 @@ export const postSchema = z.object({
 });
 export const feedSchema = z.array(postSchema);
 export type Post = z.infer<typeof postSchema>;
+
+/** Post social criado pelo painel (data/social/*.json). */
+export const X_URL = /^https:\/\/(x|twitter)\.com\/luandeferreira_\/status\/\d+/i;
+export const LINKEDIN_URL =
+  /^https:\/\/(www\.)?linkedin\.com\/(posts\/luandeferreira_|feed\/update\/)/i;
+
+export const socialSchema = z
+  .object({
+    url: z.url(),
+    fonte: z.enum(['x', 'linkedin']),
+    idioma: langSchema.optional(),
+    titulo: z.string().optional(),
+    resumo: z.string().optional(),
+    data: z.string().optional(),
+    visivel: z.boolean().default(true),
+    destaque: z.boolean().default(false),
+  })
+  .superRefine((v, ctx) => {
+    if (v.fonte === 'x' && !X_URL.test(v.url)) {
+      ctx.addIssue({ code: 'custom', path: ['url'], message: 'URL do X deve ser x.com/luandeferreira_/status/...' });
+    }
+    if (v.fonte === 'linkedin') {
+      if (!LINKEDIN_URL.test(v.url)) {
+        ctx.addIssue({ code: 'custom', path: ['url'], message: 'URL do LinkedIn deve ser linkedin.com/posts/luandeferreira_... ou /feed/update/...' });
+      }
+      if (!v.titulo) ctx.addIssue({ code: 'custom', path: ['titulo'], message: 'titulo é obrigatório no LinkedIn' });
+      if (!v.resumo) ctx.addIssue({ code: 'custom', path: ['resumo'], message: 'resumo é obrigatório no LinkedIn' });
+    }
+  });
+export type Social = z.infer<typeof socialSchema>;
