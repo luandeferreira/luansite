@@ -1,0 +1,93 @@
+---
+import { t, profiles } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).hero;
+const links = [
+  { label: 'GitHub', href: profiles.github },
+  { label: 'LinkedIn', href: profiles.linkedin },
+  { label: 'Medium', href: profiles.medium },
+  { label: 'X', href: profiles.x },
+];
+---
+
+<section id="sobre" class="hero">
+  <div class="container inner">
+    <img class="photo" src="/foto.jpg" alt={s.photoAlt} width="200" height="200" fetchpriority="high" />
+    <h1 class="name">Luan Ferreira</h1>
+    <p class="role mono">{s.role}</p>
+    <p class="bio">{s.bio}</p>
+    <ul class="links">
+      {
+        links.map((l) => (
+          <li>
+            <a class="link" href={l.href} rel="noopener noreferrer" target="_blank">
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a class="link" href={s.cvFile} target="_blank" rel="noopener noreferrer">{s.cv}</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: calc(100svh - var(--nav-h));
+    display: grid;
+    align-items: center;
+    padding-block: 32px 72px;
+  }
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .photo {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .name {
+    margin-top: 40px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8vw, 64px);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .role {
+    margin-top: 20px;
+    font-size: 13px;
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .bio {
+    margin-top: 28px;
+    max-width: 620px;
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+  .links {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 28px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 15px;
+    font-weight: 500;
+  }
+</style>

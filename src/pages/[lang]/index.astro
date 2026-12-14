@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Hero from '../../components/Hero.astro';
+import Trajetoria from '../../components/Trajetoria.astro';
+import Projetos from '../../components/Projetos.astro';
+import Publicacoes from '../../components/Publicacoes.astro';
+import Escritos from '../../components/Escritos.astro';
+import Contato from '../../components/Contato.astro';
+import { languages } from '../../i18n/ui';
+import type { Lang } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+---
+
+<Base lang={lang}>
+  <Nav lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Trajetoria lang={lang} />
+    <Projetos lang={lang} />
+    <Publicacoes lang={lang} />
+    <Escritos lang={lang} />
+    <Contato lang={lang} />
+  </main>
+</Base>

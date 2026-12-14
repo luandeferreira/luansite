@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { t, profiles, email } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+const buttons = [
+  { icon: 'github', label: 'GitHub', href: profiles.github },
+  { icon: 'linkedin', label: 'LinkedIn', href: profiles.linkedin },
+  { icon: 'medium', label: 'Medium', href: profiles.medium },
+  { icon: 'x', label: s.contact.xName, href: profiles.x },
+] as const;
+---
+
+<section id="contato" class="section">
+  <div class="container">
+    <h2 class="section-title">{s.contact.title}</h2>
+    <p class="mail"><a class="link" href={`mailto:${email}`}>{email}</a></p>
+    <ul class="buttons">
+      {
+        buttons.map((b) => (
+          <li>
+            <a class="btn" href={b.href} target="_blank" rel="noopener noreferrer">
+              <Icon name={b.icon} size={18} brand />
+              {b.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container row mono">
+    <p>{s.footer.rights}</p>
+    <p>
+      {s.footer.available}{' '}
+      <a href="/pt/" lang="pt-BR" hreflang="pt-BR">Português</a> ·
+      <a href="/en/" lang="en" hreflang="en">English</a>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .mail {
+    margin-top: 40px;
+    font-size: 20px;
+  }
+  .mail a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .buttons {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    padding: 0 18px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  .btn:hover {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .footer {
+    padding-block: 24px 40px;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .row a {
+    display: inline-block;
+    padding-block: 12px;
+  }
+</style>

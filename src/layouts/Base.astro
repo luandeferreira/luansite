@@ -1,0 +1,51 @@
+---
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/inter/600.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '@fontsource/jetbrains-mono/500.css';
+import '../styles/global.css';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  /** Caminho sem idioma, ex.: "" (home) ou "escritos". */
+  path?: string;
+}
+const { lang, path = '' } = Astro.props;
+const s = t(lang);
+const title = Astro.props.title ?? s.title;
+const description = Astro.props.description ?? s.description;
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const suffix = path ? `/${path}` : '';
+const canonical = new URL(`/${lang}${suffix}/`, Astro.site);
+const alternate = new URL(`/${other}${suffix}/`, Astro.site);
+---
+
+<!doctype html>
+<html lang={s.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={lang === 'pt' ? 'pt-BR' : 'en'} href={canonical} />
+    <link rel="alternate" hreflang={other === 'pt' ? 'pt-BR' : 'en'} href={alternate} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f3f0e8" />
+    <meta name="generator" content={Astro.generator} />
+  </head>
+  <body>
+    <a class="skip" href="#sobre">{s.skip}</a>
+    <slot />
+    <script>
+      import '../scripts/filters.ts';
+      import '../scripts/nav.ts';
+    </script>
+  </body>
+</html>

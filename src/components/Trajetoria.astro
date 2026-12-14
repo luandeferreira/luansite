@@ -1,0 +1,96 @@
+---
+import { getCollection, render } from 'astro:content';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+const { lang } = Astro.props as { lang: Lang };
+const entries = (await getCollection('trajetoria'))
+  .filter((e) => e.id.startsWith(`${lang}/`))
+  .sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(
+  entries.map(async (e) => ({ entry: e, Content: (await render(e)).Content })),
+);
+---
+
+<section id="trajetoria" class="section">
+  <div class="container">
+    <h2 class="section-title">{t(lang).nav.trajetoria}</h2>
+    <ul class="rows">
+      {
+        rendered.map(({ entry, Content }) => (
+          <li class="row">
+            <p class="label mono">{entry.data.label}</p>
+            <div>
+              <h3 class="title">{entry.data.title}</h3>
+              <p class="org">{entry.data.org}</p>
+            </div>
+            <div class="desc">
+              <Content />
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  #trajetoria {
+    background: var(--surface);
+  }
+  .rows {
+    margin-top: 72px;
+    border-bottom: 1px solid var(--line);
+  }
+  .row {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 480fr) minmax(0, 540fr);
+    gap: 0 0;
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .label {
+    padding-top: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 30px);
+    line-height: 1.15;
+  }
+  .org {
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--accent);
+  }
+  .desc {
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--muted);
+    padding-right: 0;
+  }
+  .desc :global(p) {
+    margin: 0;
+  }
+
+  @media (max-width: 899px) {
+    .rows {
+      margin-top: 48px;
+    }
+    .row {
+      grid-template-columns: 1fr;
+      row-gap: 10px;
+    }
+    .label {
+      padding-top: 0;
+    }
+    .desc {
+      grid-column: 1;
+    }
+  }
+</style>

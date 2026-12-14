@@ -1,0 +1,68 @@
+[
+  {
+    "repo": "Nautilus-Semantic-Search",
+    "name": "Nautilus Semantic Search",
+    "language": "TypeScript",
+    "tag": { "pt": "DESAFIO PETROBRAS", "en": "PETROBRAS CHALLENGE" },
+    "description": {
+      "pt": "Busca semântica sobre documentos técnicos, feita para um desafio da Petrobras.",
+      "en": "Semantic search over technical documents, built for a Petrobras challenge."
+    },
+    "url": "https://github.com/luandeferreira/Nautilus-Semantic-Search"
+  },
+  {
+    "repo": "coldstart-cpi-research",
+    "name": "ColdstartCPI Research",
+    "language": "Jupyter Notebook",
+    "tag": { "pt": "INICIAÇÃO CIENTÍFICA · UCB", "en": "UNDERGRADUATE RESEARCH · UCB" },
+    "description": {
+      "pt": "Estudo do ColdstartCPI para prever interação composto–proteína em moléculas inéditas.",
+      "en": "Study of ColdstartCPI to predict compound–protein interaction on unseen molecules."
+    },
+    "url": "https://github.com/luandeferreira/coldstart-cpi-research"
+  },
+  {
+    "repo": "IdeaAgenda",
+    "name": "IdeaAgenda",
+    "language": "Python",
+    "tag": { "pt": "PRODUTIVIDADE · IA", "en": "PRODUCTIVITY · AI" },
+    "description": {
+      "pt": "Organiza tarefas, sincroniza com o Google Agenda e sugere o que fazer primeiro.",
+      "en": "Organizes tasks, syncs with Google Calendar and suggests what to do first."
+    },
+    "url": "https://github.com/luandeferreira/IdeaAgenda"
+  },
+  {
+    "repo": "PoseCheck-AI",
+    "name": "PoseCheck AI",
+    "language": "Python",
+    "tag": { "pt": "VISÃO COMPUTACIONAL", "en": "COMPUTER VISION" },
+    "description": {
+      "pt": "Analisa vídeos do YouTube, detecta erros de postura e sugere a correção.",
+      "en": "Analyzes YouTube videos, detects posture errors and suggests corrections."
+    },
+    "url": "https://github.com/luandeferreira/PoseCheck-AI"
+  },
+  {
+    "repo": "SeniorInsight",
+    "name": "SeniorInsight",
+    "language": "HTML",
+    "tag": { "pt": "PROJETO ACADÊMICO · UCB", "en": "ACADEMIC PROJECT · UCB" },
+    "description": {
+      "pt": "App de monitoramento para quem cuida de idosos, com relatório estratégico do produto.",
+      "en": "Monitoring app for people who care for the elderly, with a strategic product report."
+    },
+    "url": "https://github.com/luandeferreira/SeniorInsight"
+  },
+  {
+    "repo": "Bank-Malveder",
+    "name": "Bank Malveder",
+    "language": "Java",
+    "tag": { "pt": "JAVA · SWING · MYSQL", "en": "JAVA · SWING · MYSQL" },
+    "description": {
+      "pt": "Sistema bancário desktop com contas, transações e cadastro de clientes.",
+      "en": "Desktop banking system with accounts, transactions and customer records."
+    },
+    "url": "https://github.com/luandeferreira/Bank-Malveder"
+  }
+]
