@@ -1,0 +1,44 @@
+[
+  {
+    "id": "example-medium-1",
+    "source": "medium",
+    "url": "https://medium.com/@lhferreirad",
+    "title": "What reproducing a cold-start CPI paper taught me about ML research",
+    "excerpt": "Notes on SMILES, data leakage and why a strong baseline matters more than a bigger model.",
+    "lang": "en",
+    "featured": true,
+    "example": true
+  },
+  {
+    "id": "example-linkedin-1",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/in/luandeferreira/",
+    "title": "De PHP 3 para PHP 8: o que aprendi modernizando um sistema no TRF1",
+    "lang": "pt",
+    "example": true
+  },
+  {
+    "id": "example-x-1",
+    "source": "x",
+    "url": "https://x.com/luandeferreira_",
+    "title": "Which hyperspectral bands actually matter for crop stress? A short thread.",
+    "lang": "en",
+    "example": true
+  },
+  {
+    "id": "example-linkedin-2",
+    "source": "linkedin",
+    "url": "https://www.linkedin.com/in/luandeferreira/",
+    "title": "Pré-vendas para quem programa: como transformar a dor do cliente em arquitetura",
+    "lang": "pt",
+    "example": true
+  },
+  {
+    "id": "example-medium-2",
+    "source": "medium",
+    "url": "https://medium.com/@lhferreirad",
+    "title": "RabbitMQ num sistema de inventário: filas sem drama",
+    "lang": "pt",
+    "example": true
+  }
+]

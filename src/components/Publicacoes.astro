@@ -1,0 +1,132 @@
+---
+import { publications } from '../lib/data';
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang).publications;
+const order = ['abstract', 'pdf', 'report', 'notebook', 'code'] as const;
+---
+
+<section id="publicacoes" class="section">
+  <div class="container layout">
+    <div class="intro">
+      <h2 class="section-title">{s.title}</h2>
+      <p class="lead">{s.intro}</p>
+      <div class="chips" role="group" aria-label={s.filterLabel} data-filter-group="pubs">
+        <button class="chip" type="button" data-value="all" aria-pressed="true">{s.filters.all}</button>
+        <button class="chip" type="button" data-value="pt" aria-pressed="false">{s.filters.pt}</button>
+        <button class="chip" type="button" data-value="en" aria-pressed="false">{s.filters.en}</button>
+      </div>
+    </div>
+
+    <ul class="list">
+      {
+        publications.map((p) => (
+          <li class="item" data-filter-id="pubs" data-values={`all ${p.lang}`}>
+            <p class="meta">
+              <span class={`badge ${p.lang}`} lang={p.lang}>
+                {p.lang.toUpperCase()}
+              </span>
+              <span class="venue mono">{p.venue[lang]}</span>
+            </p>
+            <h3 class="title" lang={p.lang}>
+              {p.title}
+            </h3>
+            <p class="links">
+              {order
+                .filter((k) => p.links[k])
+                .map((k) => (
+                  <a class="link" href={p.links[k]} target="_blank" rel="noopener noreferrer">
+                    {s.links[k]} <span aria-hidden="true">→</span>
+                  </a>
+                ))}
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  #publicacoes {
+    background: var(--surface);
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 496fr) minmax(0, 704fr);
+    gap: 48px 0;
+  }
+  .lead {
+    margin-top: 20px;
+    max-width: 400px;
+    font-size: 17px;
+    color: var(--muted);
+  }
+  .chips {
+    margin-top: 24px;
+  }
+  .list {
+    border-bottom: 1px solid var(--line);
+  }
+  .item {
+    padding-block: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .item:not([hidden]) ~ .item {
+    /* mantém as divisórias corretas quando itens são filtrados */
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+  .badge {
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge.en {
+    background: #dcebe4;
+    color: var(--accent);
+  }
+  .badge.pt {
+    background: #f0e3cc;
+    color: #8a5a1e;
+  }
+  .venue {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .title {
+    margin-top: 14px;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 30px);
+    line-height: 1.12;
+  }
+  .links {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 44px;
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+
+  @media (max-width: 899px) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

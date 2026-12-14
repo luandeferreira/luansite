@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Cold-start compound–protein interaction prediction with ColdstartCPI",
+    "lang": "en",
+    "venue": { "pt": "Iniciação científica · UCB · em andamento", "en": "Undergraduate research · UCB · in progress" },
+    "status": "in-progress",
+    "links": {
+      "abstract": "#",
+      "code": "https://github.com/luandeferreira/coldstart-cpi-research"
+    }
+  },
+  {
+    "title": "Hyperspectral crop monitoring for the Sustainable Development Goals",
+    "lang": "en",
+    "venue": { "pt": "STAR.VISION AI4SDGs 2026 · Trilha 3", "en": "STAR.VISION AI4SDGs 2026 · Track 3" },
+    "links": { "abstract": "#", "pdf": "#" }
+  },
+  {
+    "title": "Controle de climatização (HVAC) com inteligência artificial",
+    "lang": "pt",
+    "venue": { "pt": "Trabalho final de IA · UCB", "en": "Final AI project · UCB" },
+    "links": { "report": "#", "code": "#" }
+  },
+  {
+    "title": "Classificação de tumores com o dataset Breast Cancer Wisconsin",
+    "lang": "pt",
+    "venue": { "pt": "Estudo de machine learning · Python", "en": "Machine learning study · Python" },
+    "links": { "notebook": "#", "code": "#" }
+  }
+]
