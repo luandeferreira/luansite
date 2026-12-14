@@ -1,0 +1,196 @@
+---
+import { t, sections } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+interface Props {
+  lang: Lang;
+  /** true fora da home: links de seção apontam para a home. */
+  inner?: boolean;
+}
+const { lang, inner = false } = Astro.props;
+const s = t(lang);
+const other: Lang = lang === 'pt' ? 'en' : 'pt';
+const home = `/${lang}/`;
+---
+
+<header class="nav">
+  <div class="container bar">
+    <a class="brand" href={home} aria-label="Luan Ferreira">
+      <span class="mark" aria-hidden="true">LF</span>
+      <span class="brand-name">Luan Ferreira</span>
+    </a>
+
+    <nav class="links" aria-label={s.menu} data-nav-panel data-open="false">
+      <ul>
+        {
+          sections.map((id) => (
+            <li>
+              <a href={`${inner ? home : ''}#${id}`}>{s.nav[id]}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="lang" role="group" aria-label={s.langSwitch}>
+      <a
+        href={`/pt/`}
+        data-lang-link
+        hreflang="pt-BR"
+        lang="pt-BR"
+        aria-current={lang === 'pt' ? 'true' : undefined}>PT</a
+      >
+      <a
+        href={`/en/`}
+        data-lang-link
+        hreflang="en"
+        lang="en"
+        aria-current={lang === 'en' ? 'true' : undefined}>EN</a
+      >
+    </div>
+
+    <button
+      class="burger"
+      type="button"
+      data-nav-toggle
+      data-label-open={s.menuOpen}
+      data-label-close={s.menuClose}
+      aria-label={s.menuOpen}
+      aria-expanded="false"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<style>
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg);
+  }
+  .bar {
+    height: var(--nav-h);
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 17px;
+    justify-self: start;
+    min-height: 44px;
+  }
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--ink);
+    color: var(--surface);
+    font-family: var(--serif);
+    font-size: 17px;
+    letter-spacing: -0.02em;
+  }
+  .links ul {
+    display: flex;
+    gap: 32px;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .links a:hover {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+  .lang {
+    justify-self: end;
+    display: inline-flex;
+    padding: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    font-family: var(--mono);
+    font-size: 12px;
+  }
+  .lang a {
+    display: grid;
+    place-items: center;
+    min-width: 40px;
+    min-height: 36px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: var(--muted);
+  }
+  .lang a[aria-current='true'] {
+    background: var(--ink);
+    color: var(--surface);
+  }
+  .burger {
+    display: none;
+  }
+
+  @media (max-width: 1099px) {
+    .links ul {
+      gap: 20px;
+    }
+  }
+
+  @media (max-width: 899px) {
+    .bar {
+      grid-template-columns: 1fr auto auto;
+    }
+    .burger {
+      display: grid;
+      place-content: center;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      padding: 0;
+    }
+    .burger span {
+      display: block;
+      width: 18px;
+      height: 1.5px;
+      background: var(--ink);
+    }
+    .links {
+      position: absolute;
+      inset: var(--nav-h) 0 auto 0;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line);
+      padding: 8px var(--gutter) 24px;
+      display: none;
+    }
+    .links[data-open='true'] {
+      display: block;
+    }
+    .links ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .links li + li {
+      border-top: 1px solid var(--line);
+    }
+    .links a {
+      width: 100%;
+      min-height: 52px;
+      font-size: 18px;
+    }
+  }
+</style>

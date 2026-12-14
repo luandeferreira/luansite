@@ -1,0 +1,60 @@
+---
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import PostCard from '../../components/PostCard.astro';
+import { languages, t } from '../../i18n/ui';
+import { posts } from '../../lib/data';
+import type { Lang } from '../../lib/schemas';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+const lang = Astro.params.lang as Lang;
+const s = t(lang).writing;
+---
+
+<Base lang={lang} path="escritos" title={s.pageTitle} description={s.pageDescription}>
+  <Nav lang={lang} inner />
+  <main id="sobre" class="on-dark">
+    <section class="section page">
+      <div class="container">
+        <p><a class="link back" href={`/${lang}/`}>← {s.back}</a></p>
+        <h1 class="section-title">{s.title}</h1>
+        <ul class="grid">
+          {posts.map((p) => <li><PostCard post={p} lang={lang} /></li>)}
+        </ul>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .page {
+    background: var(--dark);
+    color: var(--dark-text);
+    min-height: calc(100svh - var(--nav-h));
+  }
+  .back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 16px;
+    font-size: 14px;
+  }
+  .grid {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  @media (max-width: 899px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 599px) {
+    .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
