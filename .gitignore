@@ -6,3 +6,5 @@ dist/
 .env.*
 *:Zone.Identifier
 .DS_Store
+.vercel
+.env*
