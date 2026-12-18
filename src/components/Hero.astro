@@ -1,5 +1,6 @@
 ---
 import { t, profiles } from '../i18n/ui';
+import Split from './Split.astro';
 import type { Lang } from '../lib/schemas';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -14,11 +15,13 @@ const links = [
 
 <section id="sobre" class="hero">
   <div class="container inner">
-    <img class="photo" src="/foto.jpg" alt={s.photoAlt} width="200" height="200" fetchpriority="high" />
-    <h1 class="name">Luan Ferreira</h1>
-    <p class="role mono">{s.role}</p>
-    <p class="bio">{s.bio}</p>
-    <ul class="links">
+    <div class="ph" data-hero-photo>
+      <img class="photo" src="/foto.jpg" alt={s.photoAlt} width="200" height="200" fetchpriority="high" />
+    </div>
+    <h1 class="name" data-hero-title><Split text="Luan Ferreira" /></h1>
+    <p class="role mono" data-hero style="--d:.35s">{s.role}</p>
+    <p class="bio" data-hero style="--d:.45s">{s.bio}</p>
+    <ul class="links" data-hero style="--d:.55s">
       {
         links.map((l) => (
           <li>
@@ -33,10 +36,14 @@ const links = [
       </li>
     </ul>
   </div>
+  <p class="scroll-hint mono" data-hero style="--d:.8s" aria-hidden="true">
+    {s.scroll}<i></i>
+  </p>
 </section>
 
 <style>
   .hero {
+    position: relative;
     min-height: calc(100svh - var(--nav-h));
     display: grid;
     align-items: center;
@@ -47,6 +54,12 @@ const links = [
     flex-direction: column;
     align-items: center;
     text-align: center;
+  }
+  .ph {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
   }
   .photo {
     width: 200px;
@@ -82,6 +95,31 @@ const links = [
     flex-wrap: wrap;
     justify-content: center;
     gap: 0 28px;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    translate: -50% 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .scroll-hint i {
+    position: relative;
+    overflow: hidden;
+    width: 1px;
+    height: 36px;
+    background: var(--line);
+  }
+  .scroll-hint i::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
   }
   .links a {
     display: inline-flex;

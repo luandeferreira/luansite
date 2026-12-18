@@ -30,7 +30,16 @@ export const ui = {
       photoAlt: 'Retrato de Luan Ferreira',
       cv: 'Currículo (PDF)',
       cvFile: '/cv-pt.pdf',
+      scroll: 'role',
     },
+    intro: {
+      label: 'Abertura',
+      tagline: 'Engenharia de Software · Segurança · Arquitetura · IA',
+      place: 'Brasília · DF',
+      skip: 'Pular intro →',
+    },
+    stackLabel: 'Tecnologias',
+    stack: ['Ruby on Rails', 'PHP', 'Laravel', 'Python', 'Machine Learning', 'Java', 'TypeScript', 'PostgreSQL', 'RabbitMQ', 'Cibersegurança', 'Arquitetura de software'],
     projects: { title: 'Projetos', all: 'Todos os repositórios no GitHub', view: 'Ver no GitHub' },
     publications: {
       title: 'Publicações',
@@ -72,7 +81,16 @@ export const ui = {
       photoAlt: 'Portrait of Luan Ferreira',
       cv: 'Résumé (PDF)',
       cvFile: '/cv-en.pdf',
+      scroll: 'scroll',
     },
+    intro: {
+      label: 'Intro',
+      tagline: 'Software Engineering · Security · Architecture · AI',
+      place: 'Brasília · DF',
+      skip: 'Skip intro →',
+    },
+    stackLabel: 'Technologies',
+    stack: ['Ruby on Rails', 'PHP', 'Laravel', 'Python', 'Machine Learning', 'Java', 'TypeScript', 'PostgreSQL', 'RabbitMQ', 'Cybersecurity', 'Software architecture'],
     projects: { title: 'Projects', all: 'All repositories on GitHub', view: 'View on GitHub' },
     publications: {
       title: 'Publications',

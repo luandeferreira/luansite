@@ -1,6 +1,7 @@
 ---
 import { publications } from '../lib/data';
 import { t } from '../i18n/ui';
+import Split from './Split.astro';
 import type { Lang } from '../lib/schemas';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -11,9 +12,9 @@ const order = ['abstract', 'pdf', 'report', 'notebook', 'code'] as const;
 <section id="publicacoes" class="section">
   <div class="container layout">
     <div class="intro">
-      <h2 class="section-title">{s.title}</h2>
-      <p class="lead">{s.intro}</p>
-      <div class="chips" role="group" aria-label={s.filterLabel} data-filter-group="pubs">
+      <h2 class="section-title"><Split text={s.title} /></h2>
+      <p class="lead" data-reveal>{s.intro}</p>
+      <div class="chips" data-reveal style="--d:.1s" role="group" aria-label={s.filterLabel} data-filter-group="pubs">
         <button class="chip" type="button" data-value="all" aria-pressed="true">{s.filters.all}</button>
         <button class="chip" type="button" data-value="pt" aria-pressed="false">{s.filters.pt}</button>
         <button class="chip" type="button" data-value="en" aria-pressed="false">{s.filters.en}</button>
@@ -22,8 +23,8 @@ const order = ['abstract', 'pdf', 'report', 'notebook', 'code'] as const;
 
     <ul class="list">
       {
-        publications.map((p) => (
-          <li class="item" data-filter-id="pubs" data-values={`all ${p.lang}`}>
+        publications.map((p, i) => (
+          <li class="item" data-reveal style={`--d:${i * 0.08}s`} data-filter-id="pubs" data-values={`all ${p.lang}`}>
             <p class="meta">
               <span class={`badge ${p.lang}`} lang={p.lang}>
                 {p.lang.toUpperCase()}

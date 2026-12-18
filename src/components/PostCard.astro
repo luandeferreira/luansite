@@ -46,6 +46,13 @@ const sourceName = { medium: 'Medium', linkedin: 'LinkedIn', x: 'X' }[post.sourc
     border-radius: var(--radius);
     background: var(--dark-card);
     color: var(--dark-text);
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.4s;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #4a4d52;
   }
   .card.big {
     min-height: 420px;
