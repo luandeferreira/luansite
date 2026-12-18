@@ -1,6 +1,6 @@
 # data/social
 
-Um arquivo `.json` por post do X ou do LinkedIn. O painel `/keystatic` (fase 4) cria estes arquivos; até lá, crie à mão. O `npm run sync` lê todos os `*.json` desta pasta.
+Um arquivo `.json` por post do X ou do LinkedIn. O painel `/keystatic` cria estes arquivos; até lá, crie à mão. O `npm run sync` lê todos os `*.json` desta pasta.
 
 Campos: `url`, `fonte` (`x` | `linkedin`), `idioma` (`pt` | `en`, opcional: sem ele o sync detecta), `titulo`, `resumo`, `data` (opcional), `visivel` (padrão `true`), `destaque` (padrão `false`).
 

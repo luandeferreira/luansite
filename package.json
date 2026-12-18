@@ -14,17 +14,26 @@
     "sync": "node scripts/sync.mjs"
   },
   "dependencies": {
+    "@astrojs/markdoc": "^2.1.7",
+    "@astrojs/react": "^7.1.10",
     "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.2",
     "@fontsource/instrument-serif": "^5.3.1",
     "@fontsource/inter": "^5.3.2",
     "@fontsource/jetbrains-mono": "^5.3.1",
+    "@keystatic/astro": "^6.0.0",
+    "@keystatic/core": "^0.6.10",
     "astro": "^7.5.1",
     "fast-xml-parser": "^5.12.1",
     "franc": "^6.2.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
   }
 }

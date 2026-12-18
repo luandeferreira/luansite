@@ -54,14 +54,17 @@ export const X_URL = /^https:\/\/(x|twitter)\.com\/luandeferreira_\/status\/\d+/
 export const LINKEDIN_URL =
   /^https:\/\/(www\.)?linkedin\.com\/(posts\/luandeferreira_|feed\/update\/)/i;
 
+/** O painel grava "", null ou "auto" para campos opcionais vazios: tudo isso vira "não preenchido". */
+const blank = (v: unknown) => (v === '' || v === null || v === 'auto' ? undefined : v);
+
 export const socialSchema = z
   .object({
     url: z.url(),
     fonte: z.enum(['x', 'linkedin']),
-    idioma: langSchema.optional(),
-    titulo: z.string().optional(),
-    resumo: z.string().optional(),
-    data: z.string().optional(),
+    idioma: z.preprocess(blank, langSchema.optional()),
+    titulo: z.preprocess(blank, z.string().optional()),
+    resumo: z.preprocess(blank, z.string().optional()),
+    data: z.preprocess(blank, z.string().optional()),
     visivel: z.boolean().default(true),
     destaque: z.boolean().default(false),
   })
