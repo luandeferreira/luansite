@@ -24,4 +24,6 @@ export default defineConfig({
     routing: { prefixDefaultLocale: true, redirectToDefaultLocale: false },
   },
   redirects: { '/': '/pt' },
+  // Fontes como arquivos (não data:), para a CSP manter font-src 'self'.
+  vite: { build: { assetsInlineLimit: 0 } },
 });
