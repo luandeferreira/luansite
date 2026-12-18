@@ -9,7 +9,6 @@ interface Props {
 }
 const { lang, inner = false } = Astro.props;
 const s = t(lang);
-const other: Lang = lang === 'pt' ? 'en' : 'pt';
 const home = `/${lang}/`;
 ---
 
