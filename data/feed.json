@@ -1,44 +1,32 @@
 [
   {
-    "id": "example-medium-1",
+    "id": "medium-26b0d6639ec9",
     "source": "medium",
-    "url": "https://medium.com/@lhferreirad",
-    "title": "What reproducing a cold-start CPI paper taught me about ML research",
-    "excerpt": "Notes on SMILES, data leakage and why a strong baseline matters more than a bigger model.",
-    "lang": "en",
-    "featured": true,
-    "example": true
-  },
-  {
-    "id": "example-linkedin-1",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/in/luandeferreira/",
-    "title": "De PHP 3 para PHP 8: o que aprendi modernizando um sistema no TRF1",
+    "url": "https://medium.com/@lhferreirad/guia-de-sobreviv%C3%AAncia-no-github-kanban-branches-e-code-review-sem-mist%C3%A9rio-26b0d6639ec9",
+    "title": "Guia de Sobrevivência no GitHub: Kanban, Branches e Code Review Sem Mistério",
+    "excerpt": "Se você caiu de paraquedas no seu primeiro projeto em equipe e as palavras Branch, Issue, Pull Request e Code Review parecem grego, respire fundo! Você não está sozinho.…",
     "lang": "pt",
-    "example": true
+    "publishedAt": "2026-03-22T00:13:06.000Z",
+    "featured": false
   },
   {
-    "id": "example-x-1",
-    "source": "x",
-    "url": "https://x.com/luandeferreira_",
-    "title": "Which hyperspectral bands actually matter for crop stress? A short thread.",
-    "lang": "en",
-    "example": true
-  },
-  {
-    "id": "example-linkedin-2",
-    "source": "linkedin",
-    "url": "https://www.linkedin.com/in/luandeferreira/",
-    "title": "Pré-vendas para quem programa: como transformar a dor do cliente em arquitetura",
-    "lang": "pt",
-    "example": true
-  },
-  {
-    "id": "example-medium-2",
+    "id": "medium-c2926c12fbae",
     "source": "medium",
-    "url": "https://medium.com/@lhferreirad",
-    "title": "RabbitMQ num sistema de inventário: filas sem drama",
+    "url": "https://medium.com/@lhferreirad/explorando-a-aws-navegando-pelas-ruas-da-nuvem-c2926c12fbae",
+    "title": "Explorando a AWS: Navegando pelas Ruas da Nuvem",
+    "excerpt": "Imagine a Amazon Web Services (AWS) como uma cidade digital, onde empresas e desenvolvedores se estabelecem para conduzir seus negócios e armazenar suas informações. Vamos…",
     "lang": "pt",
-    "example": true
+    "publishedAt": "2023-10-17T16:06:50.000Z",
+    "featured": false
+  },
+  {
+    "id": "medium-9fb398ebf0b0",
+    "source": "medium",
+    "url": "https://medium.com/@lhferreirad/drone-os-drones-v%C3%AAm-ganhando-cada-vez-mais-popularidade-conseguindo-at%C3%A9-sua-9fb398ebf0b0",
+    "title": "DRONE Os drones vêm ganhando cada vez mais popularidade, conseguindo até sua regulamentação no…",
+    "excerpt": "DRONE Os drones vêm ganhando cada vez mais popularidade, conseguindo até sua regulamentação no Brasil. 3 milhões de dispositivos devem ser vendidos por ano até 2020, gerando,…",
+    "lang": "pt",
+    "publishedAt": "2019-03-11T23:36:23.000Z",
+    "featured": false
   }
 ]

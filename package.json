@@ -7,10 +7,11 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run sync && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "check": "astro check && node scripts/check-data.mjs"
+    "check": "astro check && node scripts/check-data.mjs",
+    "sync": "node scripts/sync.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",
