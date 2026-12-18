@@ -41,6 +41,14 @@ O domínio está registrado na name.com e o DNS continua lá. Registros criados,
 
 Para conferir: `vercel domains inspect luandeferreira.tech`.
 
+## Segurança, SEO e analytics
+
+- Cabeçalhos em `vercel.json`: CSP estrita no site (`script-src 'self'`, sem `unsafe-inline` em scripts), `nosniff`, `Referrer-Policy`, `Permissions-Policy` e `X-Frame-Options`. O painel `/keystatic` tem uma CSP própria, mais permissiva, porque o editor (React) precisa de scripts inline e do GitHub.
+- Todos os scripts do site são arquivos (`/init.js` e o bundle em `/_astro/`); fontes também (`assetsInlineLimit: 0`).
+- `title`/`description`/`hreflang`/Open Graph por idioma, JSON-LD de `Person`, sitemap e `robots.txt`.
+- `public/og.png` (1200×630) é gerada do topo do site com `scripts/og.mjs` (precisa do Playwright e do site servido localmente).
+- Vercel Web Analytics (sem cookies): o script é `/_vercel/insights/script.js`. Precisa estar **ativado** no painel da Vercel (projeto → Analytics → Enable); sem isso o script responde 404.
+
 ## Painel `/keystatic`
 
 Edita os posts do X e do LinkedIn (`data/social/*.json`). Em desenvolvimento (`npm run dev`) grava nos arquivos locais, em `http://localhost:4321/keystatic`. Em produção entra com o GitHub e cada save vira um commit na `main`, que dispara o deploy; o texto do X chega no `npm run sync` que o build roda.

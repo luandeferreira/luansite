@@ -7,7 +7,7 @@ import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
 import '../styles/motion.css';
-import { t } from '../i18n/ui';
+import { t, profiles, email, fullName } from '../i18n/ui';
 import type { Lang } from '../lib/schemas';
 
 interface Props {
@@ -27,6 +27,18 @@ const other: Lang = lang === 'pt' ? 'en' : 'pt';
 const suffix = path ? `/${path}` : '';
 const canonical = new URL(`/${lang}${suffix}/`, Astro.site);
 const alternate = new URL(`/${other}${suffix}/`, Astro.site);
+const xDefault = new URL(`/pt${suffix}/`, Astro.site);
+const ogImage = new URL('/og.png', Astro.site);
+const locale = (l: Lang) => (l === 'pt' ? 'pt_BR' : 'en_US');
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: fullName,
+  alternateName: 'Luan Ferreira',
+  url: new URL('/', Astro.site).href,
+  email,
+  sameAs: [profiles.github, profiles.linkedin, profiles.medium, profiles.x],
+};
 ---
 
 <!doctype html>
@@ -39,7 +51,24 @@ const alternate = new URL(`/${other}${suffix}/`, Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang={lang === 'pt' ? 'pt-BR' : 'en'} href={canonical} />
     <link rel="alternate" hreflang={other === 'pt' ? 'pt-BR' : 'en'} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={xDefault} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Luan Ferreira" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={locale(lang)} />
+    <meta property="og:locale:alternate" content={locale(other)} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
     <meta name="theme-color" content="#f3f0e8" />
     <meta name="generator" content={Astro.generator} />
     <script is:inline src="/init.js"></script>
@@ -47,6 +76,8 @@ const alternate = new URL(`/${other}${suffix}/`, Astro.site);
   <body>
     <a class="skip" href="#sobre">{s.skip}</a>
     <slot />
+    {/* Vercel Web Analytics (sem cookies). Script do próprio domínio: a CSP não precisa de inline. */}
+    {import.meta.env.PROD && <script is:inline defer src="/_vercel/insights/script.js"></script>}
     <script>
       import '../scripts/filters.ts';
       import '../scripts/nav.ts';

@@ -11,7 +11,8 @@ const name = 'Luan Ferreira'.split('');
 <div id="intro" class="intro-screen" role="dialog" aria-label={s.label} aria-modal="true" data-intro-root>
   <div class="row mono"><span>luandeferreira.tech</span><span>{s.place}</span></div>
   <div class="mid">
-    <p class="name" aria-label="Luan Ferreira">
+    <p class="name">
+      <span class="sr-only">Luan Ferreira</span>
       {
         name.map((c, i) =>
           c === ' ' ? (

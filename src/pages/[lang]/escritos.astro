@@ -21,7 +21,7 @@ const s = t(lang).writing;
         <p><a class="link back" href={`/${lang}/`}>← {s.back}</a></p>
         <h1 class="section-title">{s.title}</h1>
         <ul class="grid">
-          {posts.map((p) => <li><PostCard post={p} lang={lang} /></li>)}
+          {posts.map((p) => <li><PostCard post={p} lang={lang} level="h2" /></li>)}
         </ul>
       </div>
     </section>

@@ -7,8 +7,10 @@ interface Props {
   post: Post;
   lang: Lang;
   big?: boolean;
+  /** Nível do título: h3 na home (sob o h2 da seção), h2 na página /escritos (sob o h1). */
+  level?: 'h2' | 'h3';
 }
-const { post, lang, big = false } = Astro.props;
+const { post, lang, big = false, level: H = 'h3' } = Astro.props;
 const s = t(lang).writing;
 const sourceName = { medium: 'Medium', linkedin: 'LinkedIn', x: 'X' }[post.source];
 ---
@@ -25,7 +27,7 @@ const sourceName = { medium: 'Medium', linkedin: 'LinkedIn', x: 'X' }[post.sourc
     </span>
   </div>
   <div class="foot">
-    {big ? <h3 class="title big-title" lang={post.lang}>{post.title}</h3> : <h3 class="title" lang={post.lang}>{post.title}</h3>}
+    {big ? <H class="title big-title" lang={post.lang}>{post.title}</H> : <H class="title" lang={post.lang}>{post.title}</H>}
     {post.excerpt && big && <p class="excerpt" lang={post.lang}>{post.excerpt}</p>}
     <a class="link read" href={post.url} target="_blank" rel="noopener noreferrer">
       {s.read} {sourceName} <span aria-hidden="true">→</span>
