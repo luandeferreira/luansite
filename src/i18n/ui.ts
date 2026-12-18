@@ -15,7 +15,7 @@ export const fullName = 'Luan Henrique de Souza Ferreira';
 export const ui = {
   pt: {
     htmlLang: 'pt-BR',
-    title: 'Luan Ferreira · Engenharia de Software',
+    title: 'Luan Ferreira',
     description:
       'Site pessoal de Luan Ferreira: trajetória, projetos, publicações e textos. Engenharia de Software, UCB, Brasília.',
     skip: 'Ir para o conteúdo',
@@ -66,7 +66,7 @@ export const ui = {
   },
   en: {
     htmlLang: 'en',
-    title: 'Luan Ferreira · Software Engineering',
+    title: 'Luan Ferreira',
     description:
       'Personal site of Luan Ferreira: background, projects, publications and writing. Software Engineering, UCB, Brasília.',
     skip: 'Skip to content',
