@@ -1,17 +1,17 @@
 [
   {
-    "repo": "Nautilus-Semantic-Search",
-    "name": "Nautilus Semantic Search",
-    "language": "TypeScript",
+    "repo": "Bank-Malveder",
+    "name": "Bank Malveder",
+    "language": "Java",
     "tag": {
-      "pt": "DESAFIO PETROBRAS",
-      "en": "PETROBRAS CHALLENGE"
+      "pt": "JAVA · SWING · MYSQL",
+      "en": "JAVA · SWING · MYSQL"
     },
     "description": {
-      "pt": "Busca semântica sobre documentos técnicos, feita para um desafio da Petrobras.",
-      "en": "Semantic search over technical documents, built for a Petrobras challenge."
+      "pt": "Sistema bancário desktop com contas, transações e cadastro de clientes.",
+      "en": "Desktop banking system with accounts, transactions and customer records."
     },
-    "url": "https://github.com/luandeferreira/Nautilus-Semantic-Search"
+    "url": "https://github.com/luandeferreira/Bank-Malveder"
   },
   {
     "repo": "coldstart-cpi-research",
@@ -42,6 +42,20 @@
     "url": "https://github.com/luandeferreira/IdeaAgenda"
   },
   {
+    "repo": "Nautilus-Semantic-Search",
+    "name": "Nautilus Semantic Search",
+    "language": "TypeScript",
+    "tag": {
+      "pt": "DESAFIO PETROBRAS",
+      "en": "PETROBRAS CHALLENGE"
+    },
+    "description": {
+      "pt": "Busca semântica sobre documentos técnicos, feita para um desafio da Petrobras.",
+      "en": "Semantic search over technical documents, built for a Petrobras challenge."
+    },
+    "url": "https://github.com/luandeferreira/Nautilus-Semantic-Search"
+  },
+  {
     "repo": "PoseCheck-AI",
     "name": "PoseCheck AI",
     "language": "Python",
@@ -68,19 +82,5 @@
       "en": "Monitoring app for people who care for the elderly, with a strategic product report."
     },
     "url": "https://github.com/luandeferreira/Relat-rio-Estrat-gico-SeniorInsight"
-  },
-  {
-    "repo": "Bank-Malveder",
-    "name": "Bank Malveder",
-    "language": "Java",
-    "tag": {
-      "pt": "JAVA · SWING · MYSQL",
-      "en": "JAVA · SWING · MYSQL"
-    },
-    "description": {
-      "pt": "Sistema bancário desktop com contas, transações e cadastro de clientes.",
-      "en": "Desktop banking system with accounts, transactions and customer records."
-    },
-    "url": "https://github.com/luandeferreira/Bank-Malveder"
   }
 ]
