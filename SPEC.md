@@ -27,7 +27,7 @@ claude                                     # abre o Claude Code nesta pasta
 
 - Figma aberto com o arquivo "Site pessoal" e o plugin Figwright rodando enquanto o Claude Code implementa o layout.
 - Arquivos que o Luan coloca na raiz da pasta:
-  - `foto.jpg` — retrato com o rosto ocupando boa parte do quadro (a `foto-original.png` atual é provisória: rosto pequeno, fundo chamativo).
+  - `foto.jpg` — retrato com o rosto ocupando boa parte do quadro.
   - `cv-pt.pdf` e `cv-en.pdf`.
 - E-mail `contato@luandeferreira.tech`: criar um redirecionamento no painel da name.com, ou trocar pelo e-mail que já usa.
 
