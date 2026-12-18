@@ -6,6 +6,7 @@ import '@fontsource/inter/600.css';
 import '@fontsource/jetbrains-mono/400.css';
 import '@fontsource/jetbrains-mono/500.css';
 import '../styles/global.css';
+import '../styles/motion.css';
 import { t } from '../i18n/ui';
 import type { Lang } from '../lib/schemas';
 
@@ -15,8 +16,10 @@ interface Props {
   description?: string;
   /** Caminho sem idioma, ex.: "" (home) ou "escritos". */
   path?: string;
+  /** Home: ativa a intro de abertura. */
+  intro?: boolean;
 }
-const { lang, path = '' } = Astro.props;
+const { lang, path = '', intro = false } = Astro.props;
 const s = t(lang);
 const title = Astro.props.title ?? s.title;
 const description = Astro.props.description ?? s.description;
@@ -27,7 +30,7 @@ const alternate = new URL(`/${other}${suffix}/`, Astro.site);
 ---
 
 <!doctype html>
-<html lang={s.htmlLang}>
+<html lang={s.htmlLang} data-intro={intro ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -39,6 +42,7 @@ const alternate = new URL(`/${other}${suffix}/`, Astro.site);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#f3f0e8" />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline src="/init.js"></script>
   </head>
   <body>
     <a class="skip" href="#sobre">{s.skip}</a>
@@ -46,6 +50,7 @@ const alternate = new URL(`/${other}${suffix}/`, Astro.site);
     <script>
       import '../scripts/filters.ts';
       import '../scripts/nav.ts';
+      import '../scripts/motion.ts';
     </script>
   </body>
 </html>

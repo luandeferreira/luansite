@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { t } from '../i18n/ui';
+import Split from './Split.astro';
 import type { Lang } from '../lib/schemas';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -14,11 +15,11 @@ const rendered = await Promise.all(
 
 <section id="trajetoria" class="section">
   <div class="container">
-    <h2 class="section-title">{t(lang).nav.trajetoria}</h2>
+    <h2 class="section-title"><Split text={t(lang).nav.trajetoria} /></h2>
     <ul class="rows">
       {
-        rendered.map(({ entry, Content }) => (
-          <li class="row">
+        rendered.map(({ entry, Content }, i) => (
+          <li class="row" data-row style={`--d:${i * 0.05}s`}>
             <p class="label mono">{entry.data.label}</p>
             <div>
               <h3 class="title">{entry.data.title}</h3>
@@ -43,11 +44,21 @@ const rendered = await Promise.all(
     border-bottom: 1px solid var(--line);
   }
   .row {
+    position: relative;
     display: grid;
     grid-template-columns: 180px minmax(0, 480fr) minmax(0, 540fr);
     gap: 0 0;
     padding-block: 28px;
-    border-top: 1px solid var(--line);
+  }
+  .row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: var(--line);
+    transform-origin: left;
   }
   .label {
     padding-top: 6px;

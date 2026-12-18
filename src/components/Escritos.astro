@@ -2,6 +2,7 @@
 import { posts } from '../lib/data';
 import { t } from '../i18n/ui';
 import PostCard from './PostCard.astro';
+import Split from './Split.astro';
 import type { Lang, Post } from '../lib/schemas';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -23,8 +24,8 @@ const grids = filters.map((f) => ({
 <section id="escritos" class="section on-dark">
   <div class="container">
     <div class="head">
-      <h2 class="section-title">{s.title}</h2>
-      <div class="chips" role="group" aria-label={s.filterLabel} data-filter-group="writing">
+      <h2 class="section-title"><Split text={s.title} /></h2>
+      <div class="chips" data-reveal role="group" aria-label={s.filterLabel} data-filter-group="writing">
         {
           filters.map((f) => (
             <button class="chip" type="button" data-value={f} aria-pressed={f === 'all' ? 'true' : 'false'}>
@@ -40,11 +41,11 @@ const grids = filters.map((f) => ({
         <div class="grid" data-filter-id="writing" data-values={g.key} hidden={g.key !== 'all'}>
           {g.featured ? (
             <>
-              <div class="featured">
+              <div class="featured" data-reveal>
                 <PostCard post={g.featured} lang={lang} big />
               </div>
-              {g.rest.map((p) => (
-                <div>
+              {g.rest.map((p, i) => (
+                <div data-reveal style={`--d:${(i + 1) * 0.08}s`}>
                   <PostCard post={p} lang={lang} />
                 </div>
               ))}

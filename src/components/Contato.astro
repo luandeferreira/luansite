@@ -1,6 +1,7 @@
 ---
 import Icon from './Icon.astro';
 import { t, profiles, email } from '../i18n/ui';
+import Split from './Split.astro';
 import type { Lang } from '../lib/schemas';
 
 const { lang } = Astro.props as { lang: Lang };
@@ -15,9 +16,9 @@ const buttons = [
 
 <section id="contato" class="section">
   <div class="container">
-    <h2 class="section-title">{s.contact.title}</h2>
-    <p class="mail"><a class="link" href={`mailto:${email}`}>{email}</a></p>
-    <ul class="buttons">
+    <h2 class="section-title"><Split text={s.contact.title} /></h2>
+    <p class="mail" data-reveal><a class="link" href={`mailto:${email}`}>{email}</a></p>
+    <ul class="buttons" data-reveal style="--d:.1s">
       {
         buttons.map((b) => (
           <li>
@@ -87,7 +88,8 @@ const buttons = [
     color: var(--muted);
   }
   .row a {
-    display: inline-block;
-    padding-block: 12px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 </style>

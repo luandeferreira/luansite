@@ -1,0 +1,17 @@
+---
+// Título dividido em palavras para a revelação com máscara (feito no build,
+// então o texto já está no HTML e nada depende de JavaScript).
+const { text } = Astro.props as { text: string };
+const words = text.split(' ');
+---
+
+{
+  words.map((w, i) => (
+    <>
+      {i > 0 && ' '}
+      <span class="sw">
+        <span style={`--d:${i * 0.08}s`}>{w}</span>
+      </span>
+    </>
+  ))
+}

@@ -1,0 +1,63 @@
+---
+import { t } from '../i18n/ui';
+import type { Lang } from '../lib/schemas';
+
+const { lang } = Astro.props as { lang: Lang };
+const s = t(lang);
+---
+
+<div class="marquee" role="group" aria-label={s.stackLabel}>
+  <ul class="track">
+    {s.stack.map((x) => <li>{x}</li>)}
+    {s.stack.map((x) => <li aria-hidden="true">{x}</li>)}
+  </ul>
+</div>
+
+<style>
+  .marquee {
+    overflow: hidden;
+    padding-block: 18px;
+    border-block: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+  .marquee:hover .track {
+    animation-play-state: paused;
+  }
+  li {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+    padding-inline: 22px;
+    font-family: var(--serif);
+    font-size: clamp(22px, 3vw, 30px);
+    white-space: nowrap;
+  }
+  li::after {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track {
+      animation: none;
+      width: auto;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    li[aria-hidden='true'] {
+      display: none;
+    }
+  }
+</style>
