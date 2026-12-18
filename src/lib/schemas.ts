@@ -1,5 +1,10 @@
 import { z } from 'zod';
 
+/** Só https: um feed comprometido não consegue injetar javascript:, data: ou http:. */
+const httpsUrl = z.url({ protocol: /^https$/ });
+/** Link de publicação: https, caminho do próprio site (/x.pdf) ou âncora (#x). */
+const safeLink = z.string().regex(/^(https:\/\/|\/|#)/, 'use https://, um caminho / ou uma âncora #');
+
 export const langSchema = z.enum(['pt', 'en']);
 export type Lang = z.infer<typeof langSchema>;
 
@@ -11,7 +16,7 @@ export const projectSchema = z.object({
   language: z.string().min(1),
   tag: localized,
   description: localized,
-  url: z.url(),
+  url: httpsUrl,
 });
 export const projectsSchema = z.array(projectSchema);
 export type Project = z.infer<typeof projectSchema>;
@@ -24,11 +29,11 @@ export const publicationSchema = z.object({
   status: z.enum(['in-progress', 'published']).optional(),
   links: z
     .object({
-      abstract: z.string().optional(),
-      pdf: z.string().optional(),
-      report: z.string().optional(),
-      notebook: z.string().optional(),
-      code: z.string().optional(),
+      abstract: safeLink.optional(),
+      pdf: safeLink.optional(),
+      report: safeLink.optional(),
+      notebook: safeLink.optional(),
+      code: safeLink.optional(),
     })
     .strict(),
 });
@@ -38,7 +43,7 @@ export type Publication = z.infer<typeof publicationSchema>;
 export const postSchema = z.object({
   id: z.string().min(1),
   source: z.enum(['medium', 'x', 'linkedin']),
-  url: z.url(),
+  url: httpsUrl,
   title: z.string().min(1),
   excerpt: z.string().optional(),
   lang: langSchema,
@@ -59,7 +64,7 @@ const blank = (v: unknown) => (v === '' || v === null || v === 'auto' ? undefine
 
 export const socialSchema = z
   .object({
-    url: z.url(),
+    url: httpsUrl,
     fonte: z.enum(['x', 'linkedin']),
     idioma: z.preprocess(blank, langSchema.optional()),
     titulo: z.preprocess(blank, z.string().optional()),
