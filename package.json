@@ -35,5 +35,9 @@
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "typescript": "^6.0.3"
+  },
+  "overrides": {
+    "tar": "^8.1.10",
+    "path-to-regexp": "6.3.0"
   }
 }
